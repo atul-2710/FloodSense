@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "author": "Flood Management and Alert System - Dam gate + IoT (live MQTT)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sr04",
+      "top": -30,
+      "left": 270,
+      "attrs": {
+        "distance": "400"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 150,
+      "left": 270,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 200,
+      "left": 270,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "gate",
+      "top": 230,
+      "left": 480,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "gate2",
+      "top": 350,
+      "left": 480,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledG",
+      "top": 20,
+      "left": -250,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledY",
+      "top": 80,
+      "left": -250,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledR",
+      "top": 140,
+      "left": -250,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 30,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 90,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 150,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 230,
+      "left": -230,
+      "attrs": {
+        "volume": "0.1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:D25",
+      "r1:2",
+      "green",
+      []
+    ],
+    [
+      "r1:1",
+      "ledG:A",
+      "green",
+      []
+    ],
+    [
+      "ledG:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D26",
+      "r2:2",
+      "gold",
+      []
+    ],
+    [
+      "r2:1",
+      "ledY:A",
+      "gold",
+      []
+    ],
+    [
+      "ledY:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D27",
+      "r3:2",
+      "red",
+      []
+    ],
+    [
+      "r3:1",
+      "ledR:A",
+      "red",
+      []
+    ],
+    [
+      "ledR:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D14",
+      "bz1:2",
+      "orange",
+      []
+    ],
+    [
+      "bz1:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr04:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "sr04:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr04:TRIG",
+      "esp:D32",
+      "blue",
+      []
+    ],
+    [
+      "sr04:ECHO",
+      "r4:1",
+      "purple",
+      []
+    ],
+    [
+      "r4:2",
+      "r5:1",
+      "purple",
+      []
+    ],
+    [
+      "r5:1",
+      "esp:D34",
+      "purple",
+      []
+    ],
+    [
+      "r5:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gate:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gate:V+",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "gate:PWM",
+      "esp:D13",
+      "magenta",
+      []
+    ],
+    [
+      "gate2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gate2:V+",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "gate2:PWM",
+      "esp:D33",
+      "violet",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,3 @@
+{ "name": "floodsense", "version": "0.1.0", "type": "module", "private": true,
+  "scripts": { "server": "node server/index.js", "start": "node server/index.js", "build": "npm --prefix web install --include=dev && npm --prefix web run build", "test": "node --test test/backend.test.js test/latest.test.js test/live.test.js test/stream.test.js test/static.test.js" },
+  "engines": { "node": ">=18" } }

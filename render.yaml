@@ -1,0 +1,37 @@
+# Render Blueprint: one free web service that builds the dashboard and serves it together with the API.
+# Values marked sync: false are asked for in the Render dashboard, they are never stored in this file.
+services:
+  - type: web
+    name: floodsense
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TS_CHANNEL_ID
+        sync: false
+      - key: TS_READ_KEY
+        sync: false
+      - key: DATA_SOURCE_MODE
+        value: hardware
+      - key: MQTT_HOST
+        sync: false
+      - key: MQTT_PORT
+        value: "8883"
+      - key: MQTT_USER
+        sync: false
+      - key: MQTT_PASS
+        sync: false
+      - key: MQTT_TOPIC
+        value: tidesignal/proto1/telemetry
+      - key: ESP_TIMEOUT_MS
+        value: "15000"
+      - key: WEATHER_LAT
+        value: "26.47"
+      - key: WEATHER_LON
+        value: "84.44"
+      - key: WEATHER_LABEL
+        value: Gopalganj area, Gandak basin, Bihar (model grid point)

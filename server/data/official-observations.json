@@ -1,0 +1,17 @@
+{
+  "_about": "Official river readings that YOUR TEAM copies by hand from India-WRIS (indiawris.gov.in) or CWC bulletins. The dashboard shows them as 'official, manually transcribed'. Never type estimates or made-up numbers here.",
+  "_format": {
+    "stationName": "Name exactly as shown on the official source",
+    "river": "Gandak",
+    "agency": "CWC",
+    "parameter": "water_level | discharge",
+    "value": "number",
+    "unit": "m (for water_level) | m3/s or cusecs (for discharge)",
+    "observedAt": "ISO time of the reading, e.g. 2026-10-20T08:00:00+05:30 (the time on the official source, not when you typed it)",
+    "enteredBy": "Your name",
+    "sourceUrl": "https:// link to the page or bulletin you copied it from",
+    "warningLevel": "optional number, same unit, as published by the agency",
+    "dangerLevel": "optional number, same unit, as published by the agency"
+  },
+  "observations": []
+}
